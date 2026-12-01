@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Input Nama</title>
+</head>
+<body>
+  <h2>Form Sapaan</h2>
+  <input id="nama" type="text" placeholder="Ketik nama">
+  <p id="pesan">Silakan isi nama.</p>
+  <script>
+    const inputNama = document.querySelector("#nama");
+    const pesan = document.querySelector("#pesan");
+
+    function tampilkanSapaan() {
+      const nama = inputNama.value.trim();
+      pesan.textContent = nama === "" ? "Silakan isi nama." : "Halo, " + nama + "!";
+    }
+
+    inputNama.addEventListener("input", tampilkanSapaan);
+  </script>
+</body>
+</html>

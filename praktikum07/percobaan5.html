@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Mahasiswa</title>
+</head>
+<body>
+  <h2>Daftar Mahasiswa</h2>
+  <input id="nama" placeholder="Nama mahasiswa">
+  <button id="tambah">Tambah</button>
+  <ul id="daftar"></ul>
+  <script>
+    const input = document.getElementById("nama");
+    const daftar = document.getElementById("daftar");
+
+    function tambahMahasiswa() {
+      const nama = input.value.trim();
+      if (nama === "") {
+        alert("Nama wajib diisi!");
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.appendChild(document.createTextNode(nama + " "));
+
+      const tombolHapus = document.createElement("button");
+      tombolHapus.textContent = "Hapus";
+      tombolHapus.addEventListener("click", () => item.remove());
+
+      item.appendChild(tombolHapus);
+      daftar.appendChild(item);
+
+      input.value = "";
+      input.focus();
+    }
+
+    document.getElementById("tambah").addEventListener("click", tambahMahasiswa);
+  </script>
+</body>
+</html>

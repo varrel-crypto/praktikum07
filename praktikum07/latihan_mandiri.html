@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <div>
+    <label for="nama">Nama Mahasiswa:</label><br>
+    <input type="text" id="nama" placeholder="Masukkan nama mahasiswa">
+  </div>
+  <br>
+
+  <div>
+    <label for="nilai">Nilai (0 - 100):</label><br>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+  </div>
+  <br>
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const btnProses = document.getElementById("btnProses");
+    const hasil = document.getElementById("hasil");
+
+    function cekKelulusan(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    function prosesPenilaian() {
+      const nama = inputNama.value.trim();
+      const nilaiStr = inputNilai.value.trim();
+      const nilai = Number(nilaiStr);
+
+      if (nama === "") {
+        hasil.textContent = "Pesan nama wajib diisi";
+        hasil.style.color = "red";
+        return;
+      }
+
+      if (nilaiStr === "" || isNaN(nilai) || nilai < 0 || nilai > 100) {
+        hasil.textContent = "Pesan nilai harus 0-100";
+        hasil.style.color = "red";
+        return;
+      }
+
+      const status = cekKelulusan(nilai);
+      hasil.textContent = nama + " — " + nilai + " — " + status;
+      hasil.style.color = status === "Lulus" ? "green" : "orange";
+    }
+
+    btnProses.addEventListener("click", prosesPenilaian);
+  </script>
+</body>
+</html>
